@@ -1,6 +1,6 @@
 # OpenCode and llama.cpp
 
-The saved configuration targets OpenCode 2.6.7. Copy `files/opencode.json` and
+The saved configuration targets OpenCode 2.6.7. Copy `files/opencode.json`, `files/AGENTS.md`, `files/tools/` and
 `files/plugins/llama-discovery-v2/` into matching locations under
 `~/.config/opencode/`, install OpenCode, and run `npm install` in the plugin
 folder. Adjust the absolute plugin path in opencode.json and `baseURL` in the
