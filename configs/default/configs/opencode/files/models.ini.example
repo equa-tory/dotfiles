@@ -1,0 +1,44 @@
+version = 1
+
+; Defaults for models discovered in the model directory.
+[*]
+jinja = true
+n-gpu-layers = 99
+cpu-moe = true
+ctx-size = 8192
+cache-type-k = q8_0
+cache-type-v = q8_0
+parallel = 1
+threads = 8
+
+; Tested on Tesla P4: 15.63 and 17.26 tokens/s on two short prompts.
+[Qwen4-35B-A3B]
+model = /mnt/ssd/ai/llama.cpp/Qwen4-35B-A3B/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+mmproj = /mnt/ssd/ai/llama.cpp/Qwen4-35B-A3B/mmproj-BF16.gguf
+mmproj-offload = false
+override-tensor = per_layer_token_embd=CPU
+ctx-size = 131072
+threads = 6
+reasoning-budget = 2048
+moe-cache-mib = 2560
+moe-cache-cpu-share = 0.8
+fit = off
+
+[Qwen3.5-9B]
+load-on-startup = false
+model = /mnt/ssd/ai/llama.cpp/Qwen3.5-9B/Qwen3.5-9B-Q4_K_M.gguf
+n-gpu-layers = 99
+ctx-size = 65536
+cache-type-k = q8_0
+cache-type-v = q8_0
+jinja = true
+
+[gemma-4-E4B-it-Q4_K_M]
+load-on-startup = false
+model = /mnt/ssd/ai/llama.cpp/gemma-4-E4B-it-Q4_K_M.gguf
+n-gpu-layers = 99
+ctx-size = 65536
+cache-type-k = q8_0
+cache-type-v = q8_0
+jinja = true
+reasoning-budget = 0

@@ -1,0 +1,17 @@
+[Unit]
+Description=OpenCode web interface
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=equa
+WorkingDirectory=/home/equa
+Environment=HOME=/home/equa
+EnvironmentFile=/etc/opencode-web.env
+ExecStart=/home/equa/.local/bin/opencode web --hostname 0.0.0.0 --port 4096
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
