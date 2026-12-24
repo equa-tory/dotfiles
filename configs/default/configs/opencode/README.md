@@ -13,5 +13,6 @@ Point llama-server's `--models-preset` and `--models-dir` to the new locations.
 Model weights, credentials and sessions are not included. Restart the server
 and then OpenCode after modifying presets.
 
-`systemd/opencode-web.service` is the old v1 service for this machine; it does
-not start v2. Adapt it and set up authentication before use elsewhere.
+`systemd/opencode-web.service` and its wrapper run OpenCode v2 using the
+existing `/etc/opencode-web.env` password. Adapt paths, username and network
+binding before installing them on another machine.

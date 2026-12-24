@@ -1,5 +1,5 @@
 [Unit]
-Description=OpenCode web interface
+Description=OpenCode v2 web interface
 After=network-online.target
 Wants=network-online.target
 
@@ -9,7 +9,7 @@ User=equa
 WorkingDirectory=/home/equa
 Environment=HOME=/home/equa
 EnvironmentFile=/etc/opencode-web.env
-ExecStart=/home/equa/.local/bin/opencode web --hostname 0.0.0.0 --port 4096
+ExecStart=/home/equa/.local/bin/opencode-web-v2
 Restart=on-failure
 RestartSec=5
 
